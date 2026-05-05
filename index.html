@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apriori Algorithm Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Background Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Apriori <span class="text-gradient">Algorithm</span></h1>
+            <p>Advanced frequent itemsets & association rules discovery</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-database"></i> DATASET INPUT
+                </div>
+                <p class="helper-text">Each line represents one transaction. Separate items with commas.</p>
+
+                <textarea id="datasetInput" class="dataset-textarea" rows="7" spellcheck="false">
+                   </textarea>
+
+                <div class="controls-row">
+                    <div class="input-group">
+                        <label for="minSupport">Min Support (%)</label>
+                        <input type="number" id="minSupport" min="1" max="100" step="1" value="50">
+                    </div>
+                    <div class="input-group">
+                        <label for="minConfidence">Min Confidence (%)</label>
+                        <input type="number" id="minConfidence" min="1" max="100" step="1" value="50">
+                    </div>
+                    <button id="runAlgorithmBtn" class="btn btn-primary">
+                        <span>Execute</span> <i class="fa-solid fa-bolt"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Analysis Results</h2>
+                    <button id="downloadPdfBtn" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> Export
+                        PDF</button>
+                </div>
+
+                <div id="iterationsContainer" class="iterations-timeline"></div>
+
+                <div class="rules-card">
+                    <h2><i class="fa-solid fa-link"></i> Association Rules</h2>
+                    <div class="table-responsive">
+                        <table id="rulesTable" class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Rule</th>
+                                    <th>Support</th>
+                                    <th>Confidence</th>
+                                    <th>Lift</th>
+                                    <th>Calculation</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="visualizationSection" class="chart-card">
+                    <h2><i class="fa-solid fa-diagram-project"></i> Visualization</h2>
+                    <canvas id="rulesChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
